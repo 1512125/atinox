@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atinox · Proposition de nouveau style</title>
+<style>
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --sidebar: #fafbfc;
+  --border: #e2e5e9;
+  --border-strong: #cfd4da;
+  --text: #1b1f24;
+  --muted: #5f6670;
+  --faint: #8a919a;
+  --accent: #0e5a8a;
+  --accent-hover: #0b4a72;
+  --accent-soft: #e8f0f7;
+  --green: #1a7f4b; --green-soft: #e6f4ec;
+  --amber: #8f5f00; --amber-soft: #fbf1d9;
+  --red: #b42318;   --red-soft: #fdecea;
+  --grey-soft: #eef0f2;
+  --radius: 6px;
+  font: 14px/1.4 "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9dde2; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Barre de démonstration (hors logiciel) */
+.demo { max-width: 1180px; margin: 20px auto 10px; display: flex; justify-content: space-between; align-items: center; color: #3b434d; gap: 12px; flex-wrap: wrap; }
+.demo p { margin: 0; }
+.seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.seg button { border: 0; background: transparent; padding: 6px 14px; }
+.seg button[aria-pressed="true"] { background: var(--text); color: #fff; }
+.new-legend { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Fenêtre */
+.window { max-width: 1180px; height: 740px; margin: 0 auto 30px; background: var(--bg); border: 1px solid #b9c0c8; border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: 32px 1fr; box-shadow: 0 16px 48px #0f172a2e; }
+.titlebar { display: flex; align-items: center; justify-content: space-between; padding-left: 14px; background: var(--sidebar); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.titlebar .ctl { display: flex; }
+.titlebar .ctl span { width: 46px; text-align: center; line-height: 32px; color: #444; }
+.app { display: grid; grid-template-columns: 224px 1fr; min-height: 0; }
+
+/* Barre latérale */
+aside { background: var(--sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 18px 12px 12px; min-height: 0; }
+.brand { padding: 0 10px 18px; }
+.brand b { display: block; font-size: 17px; letter-spacing: .22em; font-weight: 700; }
+.brand span { color: var(--muted); font-size: 12.5px; }
+nav { display: grid; gap: 2px; }
+nav button { display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: transparent; padding: 9px 10px; border-radius: var(--radius); color: #333a42; position: relative; }
+nav button:hover { background: #eef1f4; }
+nav button[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav button[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--accent); }
+nav svg { width: 18px; height: 18px; flex: none; }
+nav .count { margin-left: auto; font-size: 12px; background: var(--grey-soft); color: var(--muted); padding: 0 7px; border-radius: 10px; font-weight: 600; }
+.side-foot { margin-top: auto; border-top: 1px solid var(--border); padding: 12px 10px 2px; display: grid; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.conn { display: flex; align-items: center; gap: 7px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.user { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--text); }
+.link { border: 0; background: none; color: var(--accent); padding: 0; }
+.link:hover { text-decoration: underline; }
+
+/* Contenu */
+main { overflow: auto; padding: 22px 28px 24px; min-height: 0; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.sub { color: var(--muted); margin-top: 2px; }
+.clock { text-align: right; }
+.clock b { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; display: block; line-height: 1.1; }
+.clock span { color: var(--muted); font-size: 12.5px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.stat .k { color: var(--muted); font-size: 12.5px; display: flex; align-items: center; gap: 7px; }
+.stat .v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.sw { width: 8px; height: 8px; border-radius: 2px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.toolbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.search { flex: 1; min-width: 220px; position: relative; }
+.search input { width: 100%; height: 34px; padding: 0 70px 0 34px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: #fff; }
+.search svg { position: absolute; left: 10px; top: 9px; width: 16px; height: 16px; color: var(--faint); }
+.search kbd { position: absolute; right: 8px; top: 7px; }
+kbd { font: 11.5px "Segoe UI", sans-serif; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; color: var(--muted); background: #fafbfc; }
+.chips { display: flex; gap: 6px; }
+.chip { border: 1px solid var(--border-strong); background: #fff; border-radius: 16px; padding: 4px 11px; font-size: 13px; color: #3b434d; }
+.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+
+.btn { height: 34px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: #fff; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.btn:hover { background: #f4f6f8; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.in { background: var(--green); border-color: var(--green); color: #fff; min-width: 112px; justify-content: center; font-weight: 600; }
+.btn.in:hover { filter: brightness(.93); }
+.btn.out { background: #fff; border-color: var(--red); color: var(--red); min-width: 112px; justify-content: center; font-weight: 600; }
+.btn.out:hover { background: var(--red-soft); }
+.btn svg { width: 16px; height: 16px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; font-size: 12.5px; color: var(--muted); padding: 9px 14px; border-bottom: 1px solid var(--border); background: #fbfbfc; white-space: nowrap; }
+td { padding: 10px 14px; border-bottom: 1px solid #eef0f2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: #f8f9fb; }
+tbody tr.sel td { background: var(--accent-soft); }
+td.num, th.num { text-align: right; }
+td.act { text-align: right; width: 1%; }
+.person { display: flex; align-items: center; gap: 11px; }
+.av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--grey-soft); color: #39414a; flex: none; }
+.person b { font-weight: 600; display: block; }
+.person span { color: var(--muted); font-size: 12.5px; }
+.muted { color: var(--faint); }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 12px; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.p-in { background: var(--green-soft); color: var(--green); }
+.p-pause { background: var(--amber-soft); color: var(--amber); }
+.p-out { background: var(--grey-soft); color: #4a525c; }
+.p-wait { background: transparent; color: var(--faint); border: 1px dashed var(--border-strong); }
+.p-warn { background: var(--red-soft); color: var(--red); }
+
+.new { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b3fa0; background: #f1eafa; border-radius: 4px; padding: 1px 6px; vertical-align: 2px; }
+
+.alert { display: flex; align-items: center; gap: 12px; background: var(--amber-soft); border: 1px solid #efd9a3; color: #5f4200; border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; }
+.alert b { color: #4a3300; }
+.alert .btn { margin-left: auto; height: 30px; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.card { overflow-x: auto; }
+.stack { display: grid; gap: 16px; }
+.link { white-space: nowrap; }
+.card h2 { font-size: 14.5px; font-weight: 600; margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.total-row td { font-weight: 600; background: #fbfbfc; border-top: 1px solid var(--border); }
+.money { font-weight: 600; }
+
+.form { padding: 18px; display: grid; gap: 14px; max-width: 520px; }
+.field { display: grid; gap: 5px; }
+.field label { font-size: 13px; color: #3b434d; font-weight: 600; }
+.field input, .field select { height: 34px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: #fff; }
+.field .help { color: var(--muted); font-size: 12.5px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.code { font-family: Consolas, "SF Mono", monospace; font-size: 12.5px; background: #f6f7f9; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; word-break: break-all; color: #3b434d; }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: #1b1f24; color: #fff; padding: 11px 16px; border-radius: 8px; display: flex; gap: 10px; align-items: center; transition: .18s ease; pointer-events: none; box-shadow: 0 8px 24px #0004; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast .ok { width: 18px; height: 18px; border-radius: 50%; background: #2fae6b; display: grid; place-items: center; font-size: 12px; }
+
+/* Dialogue */
+dialog { border: 1px solid var(--border-strong); border-radius: 10px; padding: 0; width: 420px; box-shadow: 0 24px 60px #0f172a40; }
+dialog::backdrop { background: #0f172a55; }
+.dlg { padding: 22px 24px 18px; }
+.dlg h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+.dlg .who { display: flex; align-items: center; gap: 12px; margin: 16px 0; padding: 12px; background: var(--bg); border-radius: var(--radius); }
+.dlg .who .av { width: 40px; height: 40px; font-size: 14px; }
+.dlg .big { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dlg .note { color: var(--muted); font-size: 12.5px; }
+.dlg .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.dlg .btn.in, .dlg .btn.out-solid { min-width: 150px; }
+.btn.out-solid { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; justify-content: center; }
+
+.ideas { max-width: 1180px; margin: 0 auto 40px; background: #fff; border: 1px solid #c7cdd4; border-radius: 8px; padding: 18px 22px; }
+.ideas h2 { margin: 0 0 8px; font-size: 16px; }
+.ideas ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; color: #333a42; }
+.btn.danger { color: var(--red); }
+.btn.danger:hover { background: var(--red-soft); border-color: var(--red); }
+.btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+tr.click { cursor: pointer; }
+.err { color: var(--red); font-size: 13px; min-height: 0; margin-top: 10px; }
+.err:empty { display: none; }
+.hist { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; display: grid; gap: 8px; font-size: 13px; max-height: 140px; overflow: auto; }
+dialog { width: 480px; }
+.dlg .field input { width: 100%; }
+.app.logged-out { grid-template-columns: 1fr; }
+.app.logged-out aside { display: none; }
+.login { height: 100%; display: grid; place-items: center; }
+.login-card { width: 380px; padding: 28px; }
+.seg.wide { display: grid; grid-template-columns: 1fr 1fr; }
+.seg.wide button { padding: 8px; }
+</style>
+</head>
+<body>
+
+<div class="demo">
+  <p><b>Proposition de style</b> · maquette avec données fictives · tous les boutons fonctionnent</p>
+  <div class="seg" role="group" aria-label="Rôle affiché">
+    <button id="r-sec" aria-pressed="true">Vue secrétaire</button>
+    <button id="r-adm" aria-pressed="false">Vue administrateur</button>
+  </div>
+</div>
+
+<div class="window">
+  <div class="titlebar"><span>Atinox · Pointage et paie</span><span class="ctl" aria-hidden="true"><span>–</span><span>▢</span><span>✕</span></span></div>
+  <div class="app">
+    <aside>
+      <div class="brand"><b>ATINOX</b><span>Pointage &amp; paie</span></div>
+      <nav id="nav" aria-label="Navigation"></nav>
+      <div class="side-foot">
+        <div class="conn"><span class="dot"></span><span id="conn">Connecté · PC de la secrétaire</span></div>
+        <div class="user"><span id="who">Secrétaire</span><button class="link" id="logout">Se déconnecter</button></div>
+      </div>
+    </aside>
+    <main id="main"></main>
+  </div>
+</div>
+
+<div class="ideas">
+  <h2>Ce qui change par rapport à la version actuelle</h2>
+  <ol>
+    <li><b>Un bouton par ligne</b> : la secrétaire clique directement sur « Entrée » ou « Sortie » à côté du nom. Moins d’erreurs de personne.</li>
+    <li><b>Grande horloge du PC hôte</b> visible en permanence : c’est l’heure qui sera enregistrée.</li>
+    <li><b>Recherche instantanée</b> (Ctrl+F) et filtres Présents / Pas arrivés / Sortis.</li>
+    <li><b>Compteurs du jour</b> : présents, en pause, pas encore arrivés, sortis.</li>
+    <li><b>Alerte « sorties oubliées »</b> pour l’admin, avec accès direct à la correction.</li>
+    <li><b>Export CSV</b> de la paie du mois, ouvrable dans Excel (séparateur « ; », accents conservés).</li>
+    <li><b>Journal des corrections</b> : chaque modification de l’admin avec motif et heures d’origine.</li>
+    <li><b>Retirer un employé</b> : s’il a déjà pointé, sa fiche est archivée (anciens employés) pour garder la paie exacte ; sinon elle est supprimée. Il est impossible de retirer quelqu’un encore pointé.</li>
+    <li><b>Confirmation claire</b> avec le nom et l’heure qui défile, puis un message discret en bas.</li>
+    <li><b>Navigation latérale</b> avec l’état de connexion au PC hôte toujours visible.</li>
+  </ol>
+  <p style="color:var(--muted);margin:12px 0 0">Tout fonctionne dans cette maquette : pointer, corriger (motif obligatoire), ajouter, modifier, retirer ou réintégrer un employé, changer de mois, exporter le CSV, régler la pause, se déconnecter. Les données sont fictives et se réinitialisent au rechargement.</p>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"><span class="ok">✓</span><span id="toast-t"></span></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const hms = d => `${hm(d)}:${pad(d.getSeconds())}`;
+const ddmm = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+const stamp = d => d ? `${ddmm(d)} ${hm(d)}` : "—";
+const dur = s => `${Math.floor(s / 3600)} h ${pad(Math.floor(s / 60) % 60)}`;
+const fmt2 = new Intl.NumberFormat("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const dh = n => fmt2.format(n) + " DH";
+const initials = n => n.split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const dayName = d => d.toLocaleDateString("fr-FR", {weekday: "short"}).replace(".", "");
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const monthKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+const monthLabel = k => { const [y, m] = k.split("-").map(Number); return cap(new Date(y, m - 1, 1).toLocaleDateString("fr-FR", {month: "long", year: "numeric"})); };
+const localInput = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${hm(d)}`;
+
+const ICON = {
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.3 0 4 1.4 4.6 4"/></svg>',
+  pay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  log: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>'
+};
+
+/* ---------- Données fictives ---------- */
+const TODAY = new Date();
+const at = (day, h, m) => { const d = new Date(day); d.setHours(h, m, 0, 0); return d; };
+let nextEmp = 1, nextRec = 1;
+const staff = [
+  ["Samira Amrani", "Atelier", "0600-000-001", 32, null],
+  ["Yassine El Idrissi", "Montage", "0600-000-002", 38, [8, 2]],
+  ["Nadia Bennis", "Finition", "0600-000-003", 30, [8, 0, 14, 0]],
+  ["Hicham Alaoui", "Soudure", "0600-000-004", 42.5, [8, 7]],
+  ["Imane Chraïbi", "Contrôle qualité", "0600-000-005", 40, [8, 5]],
+  ["Karim Benjelloun", "Découpe laser", "0600-000-006", 36, [7, 58]],
+  ["Omar Tazi", "Pliage", "0600-000-007", 34, null],
+  ["Salma Ouazzani", "Magasin", "0600-000-008", 29, [8, 15]]
+].map(([name, role, phone, rate, todayTimes]) => ({id: nextEmp++, name, role, phone, rate, archived: false, todayTimes}));
+
+let pause = {start: "12:00", minutes: 60};
+const records = [];
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const firstDay = new Date(TODAY.getFullYear(), TODAY.getMonth() - 1, 1);
+for (let d = new Date(firstDay); !sameDay(d, TODAY); d.setDate(d.getDate() + 1)) {
+  if (d.getDay() === 0 || d.getDay() === 6) continue;
+  for (const p of staff) {
+    if (rnd() < 0.05) continue; // absence
+    const a = at(d, 7, 50 + Math.floor(rnd() * 25));
+    const o = at(d, 16, 30 + Math.floor(rnd() * 60));
+    records.push({id: nextRec++, emp: p.id, in: a, out: o, rate: p.rate, ps: pause.start, pm: pause.minutes, corrected: false});
+  }
+}
+// Une sortie oubliée : dernier jour ouvré avant aujourd'hui, Yassine
+const forgotten = [...records].reverse().find(r => r.emp === 2);
+if (forgotten) forgotten.out = null;
+for (const p of staff) {
+  if (!p.todayTimes) continue;
+  const [h, m, h2, m2] = p.todayTimes;
+  records.push({id: nextRec++, emp: p.id, in: at(TODAY, h, m), out: h2 != null ? at(TODAY, h2, m2) : null, rate: p.rate, ps: pause.start, pm: pause.minutes, corrected: false});
+}
+const corrections = [];
+
+/* ---------- Calculs ---------- */
+function pauseRange(day, r) { const [h, m] = r.ps.split(":").map(Number); const s = at(day, h, m); return [s, new Date(s.getTime() + r.pm * 60000)]; }
+function pauseSecs(r, end) { const [s, e] = pauseRange(r.in, r); return Math.max(0, (Math.min(end, e) - Math.max(r.in, s)) / 1000); }
+function paidSecs(r, now = new Date()) { const end = r.out || now; return Math.max(0, Math.floor((end - r.in) / 1000 - pauseSecs(r, end))); }
+const todayRec = id => records.filter(r => r.emp === id && sameDay(r.in, TODAY)).sort((a, b) => b.in - a.in)[0];
+const openRec = id => records.find(r => r.emp === id && !r.out);
+const staleOpen = () => records.filter(r => !r.out && !sameDay(r.in, TODAY));
+const emp = id => staff.find(p => p.id === id);
+function state(p, now = new Date()) {
+  const r = todayRec(p.id);
+  if (!r) return "wait";
+  if (r.out) return "out";
+  const [s, e] = pauseRange(TODAY, r);
+  return now >= s && now < e ? "pause" : "in";
+}
+const LABEL = {wait: "Pas encore arrivé", in: "Présent", pause: "En pause", out: "Sorti"};
+const PILL = {wait: "p-wait", in: "p-in", pause: "p-pause", out: "p-out"};
+
+/* ---------- État de l'interface ---------- */
+let logged = true, admin = false, view = "pointage", filter = "tous", query = "";
+let month = monthKey(TODAY), payEmp = 2, showArchived = false;
+
+function renderNav() {
+  const items = admin
+    ? [["pointage", "Aujourd’hui", ICON.clock], ["equipe", "Employés", ICON.team], ["paie", "Paie mensuelle", ICON.pay], ["journal", "Corrections", ICON.log], ["reglages", "Réglages", ICON.gear]]
+    : [["pointage", "Pointage", ICON.clock]];
+  $("nav").innerHTML = items.map(([id, label, icon]) =>
+    `<button data-v="${id}" ${id === view ? 'aria-current="page"' : ""}>${icon}<span>${label}</span>${id === "journal" && corrections.length ? `<span class="count">${corrections.length}</span>` : ""}</button>`).join("");
+  $("who").textContent = admin ? "Administrateur" : "Secrétaire";
+  $("conn").textContent = admin ? "Connecté · 192.168.1.20" : "Connecté · PC hôte";
+}
+
+function headClock(title, sub) {
+  return `<div class="head"><div><h1>${title}</h1><div class="sub">${sub}</div></div>
+    <div class="clock"><b id="clk">${hms(new Date())}</b><span>Heure du PC hôte</span></div></div>`;
+}
+const person = p => `<div class="person"><span class="av">${initials(p.name)}</span><div><b>${esc(p.name)}</b><span>${esc(p.role)}</span></div></div>`;
+
+function pointage() {
+  const now = new Date();
+  const active = staff.filter(p => !p.archived);
+  const counts = {in: 0, pause: 0, wait: 0, out: 0};
+  active.forEach(p => counts[state(p, now)]++);
+  const list = active.filter(p => {
+    const s = state(p, now);
+    const okF = filter === "tous" || (filter === "presents" && (s === "in" || s === "pause")) || filter === s;
+    return okF && (p.name + " " + p.role).toLowerCase().includes(query.toLowerCase());
+  });
+  const stale = staleOpen();
+  const alert = admin && stale.length ? `<div class="alert"><span><b>${stale.length} sortie${stale.length > 1 ? "s" : ""} oubliée${stale.length > 1 ? "s" : ""}</b> · ${stale.map(r => `${esc(emp(r.emp).name)}, ${dayName(r.in)} ${ddmm(r.in)}`).join(" · ")}</span><button class="btn" data-fix="${stale[0].id}">Corriger</button></div>` : "";
+  const dateTxt = cap(now.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long", year: "numeric"}));
+  return headClock(admin ? "Aujourd’hui" : "Pointage", dateTxt) + alert + `
+  <div class="stats">
+    <div class="stat"><div class="k"><span class="sw" style="background:var(--green)"></span>Présents</div><div class="v">${counts.in}</div></div>
+    <div class="stat"><div class="k"><span class="sw" style="background:#d9a521"></span>En pause</div><div class="v">${counts.pause}</div></div>
+    <div class="stat"><div class="k"><span class="sw" style="border:1px dashed var(--faint)"></span>Pas encore arrivés</div><div class="v">${counts.wait}</div></div>
+    <div class="stat"><div class="k"><span class="sw" style="background:#8a919a"></span>Sortis</div><div class="v">${counts.out}</div></div>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <div class="search">${ICON.search}<input id="q" placeholder="Rechercher un employé" value="${esc(query)}" aria-label="Rechercher un employé"><kbd>Ctrl+F</kbd></div>
+      <div class="chips" role="group" aria-label="Filtrer">${[["tous", "Tous"], ["presents", "Présents"], ["wait", "Pas arrivés"], ["out", "Sortis"]].map(([k, l]) =>
+        `<button class="chip" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join("")}</div>
+    </div>
+    <table>
+      <thead><tr><th>Employé</th><th>État</th><th>Entrée</th><th>Sortie</th><th class="num">Temps du jour</th><th class="num">${admin ? "" : "Action"}</th></tr></thead>
+      <tbody>${list.map(p => {
+        const s = state(p, now), r = todayRec(p.id);
+        const act = admin
+          ? (r ? `<button class="btn" data-fix="${r.id}">Voir / corriger</button>` : "")
+          : s === "wait" ? `<button class="btn in" data-mark="${p.id}">Entrée</button>`
+          : s === "out" ? `<span class="muted">Journée terminée</span>`
+          : `<button class="btn out" data-mark="${p.id}">Sortie</button>`;
+        return `<tr><td>${person(p)}</td>
+          <td><span class="pill ${PILL[s]}">${LABEL[s]}</span>${r && r.corrected ? ' <span class="muted" style="font-size:12px">corrigé</span>' : ""}</td>
+          <td>${r ? hm(r.in) : '<span class="muted">—</span>'}</td>
+          <td>${r && r.out ? hm(r.out) : '<span class="muted">—</span>'}</td>
+          <td class="num" data-live="${r && !r.out ? r.id : ""}">${r ? dur(paidSecs(r, now)) : '<span class="muted">—</span>'}</td>
+          <td class="act">${act}</td></tr>`;
+      }).join("") || `<tr><td colspan="6" class="muted" style="text-align:center;padding:28px">Aucun employé ne correspond à la recherche.</td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+
+function equipe() {
+  const list = staff.filter(p => p.archived === showArchived);
+  const nbArch = staff.filter(p => p.archived).length;
+  return `<div class="head"><div><h1>Employés</h1><div class="sub">${staff.filter(p => !p.archived).length} employés actifs · le taux horaire est enregistré sur chaque entrée</div></div>
+    <button class="btn primary" data-add>${ICON.plus}Ajouter un employé</button></div>
+  <div class="card"><div class="toolbar"><div class="chips">
+      <button class="chip" data-arch="0" aria-pressed="${!showArchived}">Actifs</button>
+      <button class="chip" data-arch="1" aria-pressed="${showArchived}">Anciens employés${nbArch ? ` (${nbArch})` : ""}</button></div></div>
+  <table><thead><tr><th>Employé</th><th>Téléphone</th><th class="num">Taux horaire</th><th class="num">Pointages</th><th></th></tr></thead><tbody>
+  ${list.map(p => `<tr><td>${person(p)}</td><td>${esc(p.phone)}</td><td class="num">${dh(p.rate)}</td>
+    <td class="num">${records.filter(r => r.emp === p.id).length}</td>
+    <td class="act"><div style="display:flex;gap:6px;justify-content:flex-end">${p.archived
+      ? `<button class="btn" data-restore="${p.id}">Réintégrer</button>`
+      : `<button class="btn" data-edit="${p.id}">Modifier</button><button class="btn danger" data-del="${p.id}">Retirer</button>`}</div></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted" style="text-align:center;padding:28px">${showArchived ? "Aucun ancien employé." : "Aucun employé. Ajoute le premier avec le bouton en haut."}</td></tr>`}
+  </tbody></table></div>`;
+}
+
+function monthData(key) {
+  const [y, m] = key.split("-").map(Number);
+  const s = new Date(y, m - 1, 1), e = new Date(y, m, 1);
+  return records.filter(r => r.in >= s && r.in < e);
+}
+function paie() {
+  const recs = monthData(month);
+  const people = staff.filter(p => !p.archived || recs.some(r => r.emp === p.id));
+  if (!people.some(p => p.id === payEmp) && people.length) payEmp = people[0].id;
+  let totS = 0, totM = 0;
+  const rows = people.map(p => {
+    const mine = recs.filter(r => r.emp === p.id);
+    const closed = mine.filter(r => r.out), open = mine.length - closed.length;
+    const secs = closed.reduce((a, r) => a + paidSecs(r), 0);
+    const money = Math.round(closed.reduce((a, r) => a + paidSecs(r) * r.rate / 3600, 0) * 100) / 100;
+    totS += secs; totM += money;
+    return `<tr class="click ${p.id === payEmp ? "sel" : ""}" data-pe="${p.id}"><td>${person(p)}${p.archived ? ' <span class="muted" style="font-size:12px">ancien</span>' : ""}</td>
+      <td class="num">${dur(secs)}</td><td class="num">${dh(p.rate)}</td><td class="num money">${dh(money)}</td>
+      <td>${open ? `<span class="pill p-warn">${open} ouvert${open > 1 ? "s" : ""}</span>` : '<span class="pill p-in">Complet</span>'}</td></tr>`;
+  }).join("");
+  const sel = emp(payEmp);
+  const det = recs.filter(r => r.emp === payEmp).sort((a, b) => b.in - a.in);
+  const months = [monthKey(TODAY), monthKey(new Date(TODAY.getFullYear(), TODAY.getMonth() - 1, 1))];
+  return `<div class="head"><div><h1>Paie mensuelle</h1><div class="sub">Les pointages encore ouverts sont exclus du montant · clique sur un employé pour voir son détail</div></div>
+    <div style="display:flex;gap:8px"><select class="btn" id="month" aria-label="Mois">${months.map(k => `<option value="${k}" ${k === month ? "selected" : ""}>${monthLabel(k)}</option>`).join("")}</select>
+    <button class="btn primary" data-csv>${ICON.dl}Exporter en CSV</button></div></div>
+  <div class="stack">
+    <div class="card"><h2>Récapitulatif · ${monthLabel(month)}</h2><table><thead><tr><th>Employé</th><th class="num">Heures payées</th><th class="num">Taux</th><th class="num">Montant</th><th>État</th></tr></thead>
+      <tbody>${rows}<tr class="total-row"><td>Total équipe</td><td class="num">${dur(totS)}</td><td></td><td class="num">${dh(totM)}</td><td></td></tr></tbody></table></div>
+    ${sel ? `<div class="card"><h2>Détail · ${esc(sel.name)}</h2><table><thead><tr><th>Jour</th><th>Entrée</th><th>Sortie</th><th class="num">Pause déduite</th><th class="num">Temps payé</th><th class="num">Montant</th><th></th></tr></thead>
+      <tbody>${det.map(r => `<tr><td>${cap(dayName(r.in))} ${ddmm(r.in)}</td><td>${hm(r.in)}</td>
+        <td>${r.out ? hm(r.out) : '<span class="pill p-warn">À compléter</span>'}</td>
+        <td class="num">${r.out ? dur(pauseSecs(r, r.out)) : "—"}</td><td class="num">${r.out ? dur(paidSecs(r)) : "—"}</td>
+        <td class="num">${r.out ? dh(paidSecs(r) * r.rate / 3600) : "—"}</td>
+        <td class="act"><button class="btn sm" data-fix="${r.id}">${r.corrected ? "Corrigé · voir" : "Corriger"}</button></td></tr>`).join("")
+        || '<tr><td colspan="7" class="muted" style="text-align:center;padding:22px">Aucun pointage ce mois-ci.</td></tr>'}</tbody></table></div>` : ""}
+  </div>`;
+}
+
+function journal() {
+  return `<div class="head"><div><h1>Journal des corrections</h1><div class="sub">Chaque correction est conservée avec son motif et les heures d’origine. Rien ne peut être effacé.</div></div></div>
+  <div class="card"><table><thead><tr><th>Date</th><th>Employé</th><th>Avant</th><th>Après</th><th>Motif</th></tr></thead><tbody>
+  ${corrections.slice().reverse().map(c => `<tr><td>${stamp(c.date)}</td><td>${esc(c.who)}</td><td class="muted"><s>${c.before}</s></td><td>${c.after}</td><td style="white-space:normal">${esc(c.reason)}</td></tr>`).join("")
+    || '<tr><td colspan="5" class="muted" style="text-align:center;padding:28px">Aucune correction pour l’instant. Corrige un pointage depuis « Aujourd’hui » ou « Paie mensuelle ».</td></tr>'}
+  </tbody></table></div>`;
+}
+
+function reglages() {
+  const opts = [30, 45, 60, 75, 90, 120];
+  return `<div class="head"><div><h1>Réglages</h1><div class="sub">Les nouveaux réglages s’appliquent aux prochaines entrées</div></div></div>
+  <div class="split">
+    <div class="card"><h2>Pause quotidienne</h2><form class="form" id="pform">
+      <div class="row2"><div class="field"><label for="ps">Début</label><input id="ps" type="time" value="${pause.start}" required></div>
+      <div class="field"><label for="pm">Durée</label><select id="pm">${opts.map(o => `<option value="${o}" ${o === pause.minutes ? "selected" : ""}>${o} min</option>`).join("")}</select></div></div>
+      <div class="help">Seul le temps passé pendant la pause est déduit. Un employé parti avant la pause ne perd aucune minute.</div>
+      <div><button class="btn primary">Enregistrer</button></div></form></div>
+    <div class="card"><h2>Connexion du PC administrateur</h2><div class="form">
+      <div class="field"><label>Adresse du PC hôte</label><div class="code">192.168.1.20:47931</div></div>
+      <div class="field"><label>Code de vérification</label><div class="code" id="code">A1B2 C3D4 E5F6 0718 293A 4B5C 6D7E 8F90 (fictif)</div>
+      <div class="help">À saisir une seule fois sur le PC administrateur.</div></div>
+      <div><button class="btn" data-copy>Copier le code</button></div></div></div>
+  </div>`;
+}
+
+function login() {
+  return `<div class="login"><div class="card login-card">
+    <div class="brand" style="padding:0 0 18px"><b>ATINOX</b><span>Pointage &amp; paie</span></div>
+    <form id="lform" class="form" style="padding:0;max-width:none">
+      <div class="field"><label>Compte</label><div class="seg wide" role="group">
+        <button type="button" data-acc="0" aria-pressed="${!admin}">Secrétaire</button><button type="button" data-acc="1" aria-pressed="${admin}">Administrateur</button></div></div>
+      <div class="field"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="off" autofocus>
+        <div class="help">Maquette : n’importe quel mot de passe fonctionne.</div><div class="err" id="lerr"></div></div>
+      <button class="btn primary" style="justify-content:center">Se connecter</button>
+    </form>
+    <div class="conn" style="margin-top:16px;font-size:12.5px;color:var(--muted)"><span class="dot"></span>PC hôte joignable</div>
+  </div></div>`;
+}
+
+function render() {
+  document.querySelector(".app").classList.toggle("logged-out", !logged);
+  if (!logged) { $("main").innerHTML = login(); $("r-sec").setAttribute("aria-pressed", "false"); $("r-adm").setAttribute("aria-pressed", "false"); return; }
+  renderNav();
+  $("main").innerHTML = ({pointage, equipe, paie, journal, reglages})[view]();
+  $("r-sec").setAttribute("aria-pressed", String(!admin));
+  $("r-adm").setAttribute("aria-pressed", String(admin));
+  const q = $("q");
+  if (q) q.oninput = e => { query = e.target.value; const pos = e.target.selectionStart; render(); const n = $("q"); n.focus(); n.setSelectionRange(pos, pos); };
+}
+
+function toast(t) {
+  $("toast-t").textContent = t;
+  $("toast").classList.add("show");
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => $("toast").classList.remove("show"), 3200);
+}
+
+/* ---------- Dialogues ---------- */
+function openDialog(html, onSubmit) {
+  const d = $("dlg");
+  d.innerHTML = `<form class="dlg" novalidate>${html}<div class="err" id="derr"></div>
+    <div class="actions">${onSubmit.cancel === false ? "" : '<button type="button" class="btn" data-close>Annuler</button>'}${onSubmit.button}</div></form>`;
+  const form = d.querySelector("form");
+  form.querySelector("[data-close]")?.addEventListener("click", () => d.close());
+  form.onsubmit = e => {
+    e.preventDefault();
+    try { onSubmit.run(form); d.close(); render(); }
+    catch (err) { $("derr").textContent = err.message; }
+  };
+  d.showModal();
+  form.querySelector("input:not([type=hidden]):not([readonly])")?.focus();
+}
+
+function confirmMark(id) {
+  const p = emp(id);
+  const entering = state(p) === "wait";
+  openDialog(`<h3>${entering ? "Enregistrer l’entrée" : "Enregistrer la sortie"}</h3>
+    <div class="note">L’heure enregistrée sera celle du PC hôte au moment de la confirmation.</div>
+    <div class="who"><span class="av">${initials(p.name)}</span><div><b>${esc(p.name)}</b><div class="note">${esc(p.role)}</div></div>
+      <div style="margin-left:auto;text-align:right"><div class="big" id="dclk">${hms(new Date())}</div></div></div>`, {
+    button: `<button class="btn ${entering ? "in" : "out-solid"}">${entering ? "Confirmer l’entrée" : "Confirmer la sortie"}</button>`,
+    run() {
+      const t = new Date();
+      if (entering) {
+        if (openRec(id)) throw new Error("Une entrée est déjà enregistrée pour cet employé.");
+        records.push({id: nextRec++, emp: id, in: t, out: null, rate: p.rate, ps: pause.start, pm: pause.minutes, corrected: false});
+      } else openRec(id).out = t;
+      setTimeout(() => toast(`${entering ? "Entrée" : "Sortie"} enregistrée · ${p.name} · ${hms(t)}`));
+    }
+  });
+}
+
+function correct(recId) {
+  const r = records.find(x => x.id === recId);
+  const p = emp(r.emp);
+  const hist = corrections.filter(c => c.rec === recId);
+  openDialog(`<h3>Corriger le pointage</h3>
+    <div class="note">${esc(p.name)} · ${cap(r.in.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"}))}</div>
+    <div class="row2" style="margin-top:16px">
+      <div class="field"><label for="ci">Entrée</label><input id="ci" type="datetime-local" value="${localInput(r.in)}"></div>
+      <div class="field"><label for="co">Sortie</label><input id="co" type="datetime-local" value="${r.out ? localInput(r.out) : ""}"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="cm">Motif de la correction <span class="muted">(obligatoire)</span></label>
+      <input id="cm" maxlength="300" placeholder="Ex. sortie oubliée, confirmée par le chef d’atelier"></div>
+    <div class="note" style="margin-top:8px">Les heures d’origine restent visibles dans le journal des corrections.</div>
+    ${hist.length ? `<div class="hist"><b>Historique</b>${hist.map(c => `<div>${stamp(c.date)} · <s class="muted">${c.before}</s> → ${c.after}<br><span class="muted">${esc(c.reason)}</span></div>`).join("")}</div>` : ""}`, {
+    button: '<button class="btn primary">Enregistrer la correction</button>',
+    run(f) {
+      const ni = new Date(f.querySelector("#ci").value);
+      const ov = f.querySelector("#co").value, no = ov ? new Date(ov) : null;
+      const why = f.querySelector("#cm").value.trim();
+      if (isNaN(ni)) throw new Error("Indique une heure d’entrée valide.");
+      if (no && no <= ni) throw new Error("La sortie doit être après l’entrée.");
+      if (ni > new Date() || (no && no > new Date())) throw new Error("Les heures futures sont refusées.");
+      if (!why) throw new Error("Indique le motif de la correction.");
+      if ((+ni === +r.in) && ((no && +no) === (r.out && +r.out))) throw new Error("Modifie au moins une heure avant d’enregistrer.");
+      if (records.some(x => x.emp === r.emp && x.id !== r.id && (!no || x.in < no) && (!x.out || x.out > ni)))
+        throw new Error("Ces heures chevauchent un autre pointage de cet employé.");
+      corrections.push({rec: r.id, date: new Date(), who: p.name,
+        before: `${stamp(r.in)} → ${r.out ? hm(r.out) : "—"}`, after: `${stamp(ni)} → ${no ? hm(no) : "—"}`, reason: why});
+      r.in = ni; r.out = no; r.corrected = true;
+      setTimeout(() => toast(`Correction enregistrée · ${p.name}`));
+    }
+  });
+}
+
+function editEmp(id) {
+  const p = id ? emp(id) : {name: "", role: "", phone: "", rate: ""};
+  openDialog(`<h3>${id ? "Modifier la fiche" : "Ajouter un employé"}</h3>
+    <div class="form" style="padding:14px 0 0;max-width:none">
+      <div class="field"><label for="en">Nom complet</label><input id="en" maxlength="120" value="${esc(p.name)}"></div>
+      <div class="row2"><div class="field"><label for="er">Rôle</label><input id="er" maxlength="100" value="${esc(p.role)}" placeholder="Ex. Soudure"></div>
+      <div class="field"><label for="et">Téléphone</label><input id="et" maxlength="40" value="${esc(p.phone)}"></div></div>
+      <div class="field"><label for="ex">Taux horaire (DH)</label><input id="ex" inputmode="decimal" value="${p.rate === "" ? "" : String(p.rate).replace(".", ",")}" placeholder="Ex. 35,00">
+        ${id ? '<div class="help">Un nouveau taux s’applique aux prochaines entrées. Les pointages passés gardent leur taux.</div>' : ""}</div>
+    </div>`, {
+    button: `<button class="btn primary">${id ? "Enregistrer" : "Ajouter"}</button>`,
+    run(f) {
+      const v = s => f.querySelector(s).value.trim();
+      const rate = Number(v("#ex").replace(",", "."));
+      if (!v("#en")) throw new Error("Indique le nom complet.");
+      if (!v("#er")) throw new Error("Indique le rôle.");
+      if (!v("#et")) throw new Error("Indique le numéro de téléphone.");
+      if (!(rate >= 0 && rate <= 10000) || v("#ex") === "" || Math.round(rate * 100) !== rate * 100) throw new Error("Indique un taux entre 0 et 10 000 DH, avec deux décimales au maximum.");
+      if (id) Object.assign(p, {name: v("#en"), role: v("#er"), phone: v("#et"), rate});
+      else staff.push({id: nextEmp++, name: v("#en"), role: v("#er"), phone: v("#et"), rate, archived: false});
+      setTimeout(() => toast(id ? `Fiche de ${v("#en")} enregistrée` : `${v("#en")} ajouté à l’équipe`));
+    }
+  });
+}
+
+function removeEmp(id) {
+  const p = emp(id);
+  const n = records.filter(r => r.emp === id).length;
+  const open = openRec(id);
+  if (open) {
+    openDialog(`<h3>Retirer ${esc(p.name)}</h3><div class="note" style="margin-top:10px">${esc(p.name)} a un pointage ouvert depuis le ${stamp(open.in)}. Enregistre ou corrige sa sortie avant de le retirer de l’équipe.</div>`,
+      {cancel: false, button: '<button type="button" class="btn primary" data-close>Compris</button>', run() {}});
+    $("dlg").querySelector("[data-close]").onclick = () => $("dlg").close();
+    return;
+  }
+  if (n) {
+    openDialog(`<h3>Retirer ${esc(p.name)} de l’équipe</h3>
+      <div class="note" style="margin-top:10px">${esc(p.name)} a <b>${n} pointage${n > 1 ? "s" : ""}</b>. Pour garder la paie et l’historique exacts, la fiche sera <b>archivée</b> et non effacée :</div>
+      <ul class="note" style="margin:10px 0 0;padding-left:18px;display:grid;gap:4px"><li>il disparaît de l’écran de pointage de la secrétaire ;</li><li>ses heures restent dans la paie des mois concernés ;</li><li>tu peux le réintégrer à tout moment dans « Anciens employés ».</li></ul>`, {
+      button: '<button class="btn out-solid">Archiver la fiche</button>',
+      run() { p.archived = true; setTimeout(() => toast(`${p.name} déplacé dans les anciens employés`)); }
+    });
+  } else {
+    openDialog(`<h3>Supprimer ${esc(p.name)}</h3>
+      <div class="note" style="margin-top:10px">Cet employé n’a aucun pointage. Sa fiche sera <b>supprimée définitivement</b>.</div>`, {
+      button: '<button class="btn out-solid">Supprimer définitivement</button>',
+      run() { staff.splice(staff.indexOf(p), 1); setTimeout(() => toast(`Fiche de ${p.name} supprimée`)); }
+    });
+  }
+}
+
+function exportCsv() {
+  const recs = monthData(month).sort((a, b) => a.in - b.in);
+  const lines = [["Employé", "Rôle", "Jour", "Entrée", "Sortie", "Pause déduite (min)", "Temps payé (h)", "Taux (DH/h)", "Montant (DH)", "État"]];
+  for (const r of recs) {
+    const p = emp(r.emp);
+    const paid = r.out ? paidSecs(r) : 0;
+    lines.push([p.name, p.role, r.in.toLocaleDateString("fr-FR"), hm(r.in), r.out ? hm(r.out) : "",
+      r.out ? Math.round(pauseSecs(r, r.out) / 60) : "", r.out ? fmt2.format(paid / 3600) : "",
+      fmt2.format(r.rate), r.out ? fmt2.format(paid * r.rate / 3600) : "", r.out ? (r.corrected ? "Corrigé" : "Complet") : "Ouvert, exclu"]);
+  }
+  const csv = "\ufeff" + lines.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  a.download = `atinox-paie-${month}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`Export CSV prêt · ${recs.length} lignes · ${monthLabel(month)}`);
+}
+
+/* ---------- Événements ---------- */
+$("r-sec").onclick = () => { logged = true; admin = false; view = "pointage"; render(); };
+$("r-adm").onclick = () => { logged = true; admin = true; view = "pointage"; render(); };
+$("logout").onclick = () => { logged = false; render(); };
+$("nav").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { view = b.dataset.v; render(); } };
+$("main").onclick = e => {
+  const t = e.target.closest("button, tr.click");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.f) { filter = d.f; render(); }
+  else if (d.mark) confirmMark(Number(d.mark));
+  else if (d.fix) correct(Number(d.fix));
+  else if ("add" in d) editEmp(null);
+  else if (d.edit) editEmp(Number(d.edit));
+  else if (d.del) removeEmp(Number(d.del));
+  else if (d.restore) { const p = emp(Number(d.restore)); p.archived = false; render(); toast(`${p.name} réintégré dans l’équipe`); }
+  else if (d.arch) { showArchived = d.arch === "1"; render(); }
+  else if (d.pe) { payEmp = Number(d.pe); render(); }
+  else if ("csv" in d) exportCsv();
+  else if ("copy" in d) { navigator.clipboard?.writeText($("code").textContent).catch(() => {}); toast("Code copié"); }
+  else if (d.acc) { admin = d.acc === "1"; render(); }
+};
+$("main").onchange = e => { if (e.target.id === "month") { month = e.target.value; render(); } };
+$("main").onsubmit = e => {
+  e.preventDefault();
+  if (e.target.id === "pform") {
+    const s = $("ps").value;
+    if (!/^\d\d:\d\d$/.test(s)) return toast("Indique une heure valide");
+    pause = {start: s, minutes: Number($("pm").value)};
+    toast(`Pause enregistrée · ${s}, ${pause.minutes} min · prochaines entrées`);
+  } else if (e.target.id === "lform") {
+    if (!$("pw").value) { $("lerr").textContent = "Saisis le mot de passe."; return; }
+    logged = true; view = "pointage"; render();
+  }
+};
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f" && $("q")) { e.preventDefault(); $("q").focus(); $("q").select(); }
+});
+setInterval(() => {
+  const now = new Date();
+  for (const id of ["clk", "dclk"]) if ($(id)) $(id).textContent = hms(now);
+  document.querySelectorAll("[data-live]").forEach(td => {
+    const r = records.find(x => x.id === Number(td.dataset.live));
+    if (r && !r.out) td.textContent = dur(paidSecs(r, now));
+  });
+}, 1000);
+render();
+</script>
+</body>
+</html>
