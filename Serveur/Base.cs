@@ -51,6 +51,13 @@ internal sealed class Base(string chemin)
             CREATE INDEX IF NOT EXISTS corrections_pointage ON corrections(pointage, id);
             """);
         creation.ExecuteNonQuery();
+        using var colonnes = Commande(db, null, "SELECT COUNT(*) FROM pragma_table_info('employes') WHERE name='archive'");
+        if ((long)colonnes.ExecuteScalar()! == 0)
+        {
+            using var migration = Commande(db, null,
+                "ALTER TABLE employes ADD COLUMN archive INTEGER NOT NULL DEFAULT 0 CHECK (archive IN (0, 1))");
+            migration.ExecuteNonQuery();
+        }
     }
 
     public bool Configure()
@@ -127,7 +134,7 @@ internal sealed class Base(string chemin)
     {
         using var db = Ouvrir();
         using var transaction = db.BeginTransaction(deferred: true);
-        var employes = Employes(db, transaction, admin);
+        var employes = Employes(db, transaction, admin).Where(e => admin || !e.Archive).ToArray();
         var maintenant = Temps.Maintenant();
         var date = Temps.Local(maintenant);
         var aujourdHui = Temps.A(DateOnly.FromDateTime(date.DateTime), TimeOnly.MinValue);
@@ -164,9 +171,9 @@ internal sealed class Base(string chemin)
             var pause = Reglages(db, transaction);
             using var commande = Commande(db, transaction, """
                 INSERT INTO pointages(employe, entree, taux, debut_pause, minutes_pause)
-                SELECT id, $heure, taux, $debut, $minutes FROM employes WHERE id=$id
+                SELECT id, $heure, taux, $debut, $minutes FROM employes WHERE id=$id AND archive=0
                 """, ("$heure", heure), ("$debut", pause.Debut), ("$minutes", pause.Minutes), ("$id", id));
-            if (commande.ExecuteNonQuery() == 0) throw new RequeteInvalide("Employé introuvable.", 404);
+            if (commande.ExecuteNonQuery() == 0) throw new RequeteInvalide("Employé introuvable ou retiré de l’équipe.", 404);
         }
         else
         {
@@ -226,6 +233,51 @@ internal sealed class Base(string chemin)
             ("$id", id), ("$entree", debut), ("$sortie", fin));
         commande.ExecuteNonQuery();
         transaction.Commit();
+    }
+
+    public Retrait RetirerEmploye(int id)
+    {
+        using var db = Ouvrir();
+        using var transaction = db.BeginTransaction();
+        using var existe = Commande(db, transaction, "SELECT archive FROM employes WHERE id=$id", ("$id", id));
+        if (existe.ExecuteScalar() is not long archive) throw new RequeteInvalide("Employé introuvable.", 404);
+        if (archive != 0) throw new RequeteInvalide("Cet employé est déjà retiré de l’équipe.", 409);
+        if (TrouverOuvert(db, transaction, id).HasValue)
+            throw new RequeteInvalide("Cet employé est encore pointé. Enregistre sa sortie avant de le retirer.", 409);
+        using var compte = Commande(db, transaction, "SELECT COUNT(*) FROM pointages WHERE employe=$id", ("$id", id));
+        var supprime = (long)compte.ExecuteScalar()! == 0;
+        // Un employé qui a déjà pointé est archivé : ses heures restent dans la paie.
+        using var commande = Commande(db, transaction, supprime
+            ? "DELETE FROM employes WHERE id=$id"
+            : "UPDATE employes SET archive=1 WHERE id=$id", ("$id", id));
+        commande.ExecuteNonQuery();
+        transaction.Commit();
+        return new Retrait(supprime);
+    }
+
+    public void ReintegrerEmploye(int id)
+    {
+        using var db = Ouvrir();
+        using var commande = Commande(db, null, "UPDATE employes SET archive=0 WHERE id=$id AND archive=1", ("$id", id));
+        if (commande.ExecuteNonQuery() == 0) throw new RequeteInvalide("Aucun ancien employé ne correspond.", 404);
+    }
+
+    public LigneJournal[] Journal()
+    {
+        using var db = Ouvrir();
+        using var commande = Commande(db, null, """
+            SELECT c.pointage, p.employe, e.nom, c.date, c.avant_entree, c.avant_sortie,
+                c.apres_entree, c.apres_sortie, c.motif
+            FROM corrections c JOIN pointages p ON p.id = c.pointage JOIN employes e ON e.id = p.employe
+            ORDER BY c.id DESC LIMIT 1000
+            """);
+        using var lecture = commande.ExecuteReader();
+        var lignes = new List<LigneJournal>();
+        while (lecture.Read())
+            lignes.Add(new LigneJournal(lecture.GetInt32(0), lecture.GetInt32(1), lecture.GetString(2),
+                Temps.Local(lecture.GetInt64(3)), Temps.Local(lecture.GetInt64(4)), DateNullable(lecture, 5),
+                Temps.Local(lecture.GetInt64(6)), DateNullable(lecture, 7), lecture.GetString(8)));
+        return lignes.ToArray();
     }
 
     public Rapport RapportMensuel(string? mois)
@@ -296,13 +348,14 @@ internal sealed class Base(string chemin)
     private static Employe[] Employes(SqliteConnection db, SqliteTransaction transaction, bool admin)
     {
         using var commande = Commande(db, transaction, admin
-            ? "SELECT id,nom,role,telephone,taux FROM employes ORDER BY nom COLLATE NOCASE,id"
-            : "SELECT id,nom,role FROM employes ORDER BY nom COLLATE NOCASE,id");
+            ? "SELECT id,nom,role,telephone,taux,archive,(SELECT COUNT(*) FROM pointages WHERE employe=employes.id) FROM employes ORDER BY nom COLLATE NOCASE,id"
+            : "SELECT id,nom,role,archive FROM employes ORDER BY nom COLLATE NOCASE,id");
         using var lecture = commande.ExecuteReader();
         var resultats = new List<Employe>();
         while (lecture.Read())
             resultats.Add(new Employe(lecture.GetInt32(0), lecture.GetString(1), lecture.GetString(2),
-                admin ? lecture.GetString(3) : null, admin ? lecture.GetInt32(4) : null));
+                admin ? lecture.GetString(3) : null, admin ? lecture.GetInt32(4) : null,
+                lecture.GetBoolean(admin ? 5 : 3), admin ? lecture.GetInt32(6) : 0));
         return resultats.ToArray();
     }
 

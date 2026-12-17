@@ -119,6 +119,22 @@ app.MapPut("/api/employes/{id:int}", (HttpContext contexte, int id, FicheEmploye
     db.EnregistrerEmploye(id, fiche);
     return Results.NoContent();
 });
+app.MapPost("/api/employes/{id:int}/retrait", (HttpContext contexte, int id) =>
+{
+    Autoriser(contexte, admin: true);
+    return db.RetirerEmploye(id);
+});
+app.MapPost("/api/employes/{id:int}/reintegration", (HttpContext contexte, int id) =>
+{
+    Autoriser(contexte, admin: true);
+    db.ReintegrerEmploye(id);
+    return Results.NoContent();
+});
+app.MapGet("/api/corrections", (HttpContext contexte) =>
+{
+    Autoriser(contexte, admin: true);
+    return db.Journal();
+});
 app.MapGet("/api/rapport", (HttpContext contexte, string? mois) =>
 {
     Autoriser(contexte, admin: true);

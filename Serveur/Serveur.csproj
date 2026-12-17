@@ -4,6 +4,7 @@
     <AssemblyName>Atinox.Serveur</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Atinox.Tests" />
     <ProjectReference Include="../Commun/Commun.csproj" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.28" />
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
