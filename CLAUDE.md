@@ -23,6 +23,7 @@ Lis ce fichier au début de chaque session. `HANDOFF.md` décrit l'état initial
 - `Serveur/` : ASP.NET Core Kestrel, HTTPS sur le port 47931, SQLite (`Base.cs`), heures et pause (`Temps.cs`), routes et droits (`Program.cs`).
 - `Bureau/` : client WinForms .NET 8 (Windows seulement, ne s'exécute pas sur Mac).
 - `Installation/` : installateur Windows et `construire-windows.sh` (génère `dist/Atinox-Windows-x64.zip`).
+- `Tests/` : tests xUnit du serveur (`dotnet test Tests/Tests.csproj`, à lancer avant chaque commit qui touche le serveur).
 - `Apercu/` : maquette HTML avec données fictives, indépendante du logiciel.
 
 ## Façon de travailler

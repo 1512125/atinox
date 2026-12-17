@@ -9,6 +9,7 @@ internal static class Program
     {
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
         ApplicationConfiguration.Initialize();
+        Interface.Demarrer();
         Application.Run(new FenetreConnexion());
     }
 }

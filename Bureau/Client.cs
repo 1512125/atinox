@@ -32,6 +32,8 @@ internal sealed record AdresseHote(string Adresse, string Code)
     }
 }
 
+internal sealed class HoteInjoignable(string message) : InvalidOperationException(message);
+
 internal sealed class ApiException(string message, HttpStatusCode statut) : Exception(message)
 {
     public HttpStatusCode Statut { get; } = statut;
@@ -80,7 +82,7 @@ internal sealed class Client : IDisposable
         using var resultat = await Requete(methode, chemin, donnee);
     }
 
-    private async Task<T> Recevoir<T>(HttpMethod methode, string chemin, object? donnee = null)
+    public async Task<T> Recevoir<T>(HttpMethod methode, string chemin, object? donnee = null)
     {
         using var resultat = await Requete(methode, chemin, donnee);
         return (await resultat.Content.ReadFromJsonAsync<T>())!;
@@ -101,7 +103,7 @@ internal sealed class Client : IDisposable
         }
         catch (Exception erreur) when (erreur is HttpRequestException or TaskCanceledException)
         {
-            throw new InvalidOperationException("PC hôte indisponible. Vérifie qu’il est allumé et connecté au réseau du bureau.");
+            throw new HoteInjoignable("PC hôte indisponible. Vérifie qu’il est allumé et connecté au réseau du bureau.");
         }
         if (reponse.IsSuccessStatusCode) return reponse;
         using (reponse)
