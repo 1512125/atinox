@@ -12,7 +12,7 @@ Lis ce fichier au début de chaque session. `HANDOFF.md` décrit l'état initial
 - Mots de passe hachés (PBKDF2-SHA256, 600 000 itérations, sel aléatoire). Ne jamais stocker ni journaliser un mot de passe en clair.
 - **Pas de biométrie** (empreinte, visage) : données sensibles, loi marocaine 09-08 / CNDP.
 - Heures supplémentaires au même taux que les heures normales. Montants en centimes de DH (entiers), arrondis une fois par employé et par mois.
-- **Retirer un employé** : s'il a au moins un pointage, sa fiche est archivée (« Anciens employés », réintégrable) et ses heures restent dans la paie ; sinon elle peut être supprimée définitivement. Impossible de retirer un employé qui a un pointage ouvert.
+- **Retirer un employé** (bouton « Retirer de l’équipe » dans la fenêtre « Modifier », pas sur la ligne) : s’il a au moins un pointage, sa fiche est archivée (« Anciens employés », réintégrable) et ses heures restent dans la paie ; sinon elle peut être supprimée définitivement. Impossible de retirer un employé qui a un pointage ouvert.
 - **Style validé** : la référence visuelle est `Apercu/Atinox-Nouveau-Style.html` (sobre, proche de Windows 11, une seule couleur d'accent bleu acier, couleurs réservées aux états, navigation latérale, un bouton Entrée/Sortie par ligne). Pas de dégradés ni d'émojis.
 - **Fonctions validées à ajouter** : recherche et filtres, compteurs du jour, alerte des sorties oubliées, export CSV de la paie (`;`, UTF-8 avec BOM), journal des corrections, total équipe dans la paie.
 - Fonctionnement hors Internet : deux PC Windows sur le Wi-Fi privé du bureau, base SQLite sur le PC de la secrétaire.

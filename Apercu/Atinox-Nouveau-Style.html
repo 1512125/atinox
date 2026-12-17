@@ -218,7 +218,7 @@ dialog { width: 480px; }
     <li><b>Alerte « sorties oubliées »</b> pour l’admin, avec accès direct à la correction.</li>
     <li><b>Export CSV</b> de la paie du mois, ouvrable dans Excel (séparateur « ; », accents conservés).</li>
     <li><b>Journal des corrections</b> : chaque modification de l’admin avec motif et heures d’origine.</li>
-    <li><b>Retirer un employé</b> : s’il a déjà pointé, sa fiche est archivée (anciens employés) pour garder la paie exacte ; sinon elle est supprimée. Il est impossible de retirer quelqu’un encore pointé.</li>
+    <li><b>Retirer un employé</b>, depuis la fenêtre « Modifier » : s’il a déjà pointé, sa fiche est archivée (anciens employés) pour garder la paie exacte ; sinon elle est supprimée. Il est impossible de retirer quelqu’un encore pointé.</li>
     <li><b>Confirmation claire</b> avec le nom et l’heure qui défile, puis un message discret en bas.</li>
     <li><b>Navigation latérale</b> avec l’état de connexion au PC hôte toujours visible.</li>
   </ol>
@@ -395,7 +395,7 @@ function equipe() {
     <td class="num">${records.filter(r => r.emp === p.id).length}</td>
     <td class="act"><div style="display:flex;gap:6px;justify-content:flex-end">${p.archived
       ? `<button class="btn" data-restore="${p.id}">Réintégrer</button>`
-      : `<button class="btn" data-edit="${p.id}">Modifier</button><button class="btn danger" data-del="${p.id}">Retirer</button>`}</div></td></tr>`).join("")
+      : `<button class="btn" data-edit="${p.id}">Modifier</button>`}</div></td></tr>`).join("")
     || `<tr><td colspan="5" class="muted" style="text-align:center;padding:28px">${showArchived ? "Aucun ancien employé." : "Aucun employé. Ajoute le premier avec le bouton en haut."}</td></tr>`}
   </tbody></table></div>`;
 }
@@ -500,9 +500,10 @@ function toast(t) {
 function openDialog(html, onSubmit) {
   const d = $("dlg");
   d.innerHTML = `<form class="dlg" novalidate>${html}<div class="err" id="derr"></div>
-    <div class="actions">${onSubmit.cancel === false ? "" : '<button type="button" class="btn" data-close>Annuler</button>'}${onSubmit.button}</div></form>`;
+    <div class="actions">${onSubmit.left ? `<div style="margin-right:auto">${onSubmit.left}</div>` : ""}${onSubmit.cancel === false ? "" : '<button type="button" class="btn" data-close>Annuler</button>'}${onSubmit.button}</div></form>`;
   const form = d.querySelector("form");
   form.querySelector("[data-close]")?.addEventListener("click", () => d.close());
+  form.querySelector("[data-remove]")?.addEventListener("click", () => { d.close(); onSubmit.remove(); });
   form.onsubmit = e => {
     e.preventDefault();
     try { onSubmit.run(form); d.close(); render(); }
@@ -576,6 +577,8 @@ function editEmp(id) {
         ${id ? '<div class="help">Un nouveau taux s’applique aux prochaines entrées. Les pointages passés gardent leur taux.</div>' : ""}</div>
     </div>`, {
     button: `<button class="btn primary">${id ? "Enregistrer" : "Ajouter"}</button>`,
+    left: id ? '<button type="button" class="btn danger" data-remove>Retirer de l’équipe</button>' : "",
+    remove: () => removeEmp(id),
     run(f) {
       const v = s => f.querySelector(s).value.trim();
       const rate = Number(v("#ex").replace(",", "."));
