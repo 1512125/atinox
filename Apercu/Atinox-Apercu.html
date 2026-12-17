@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu Mac · Atinox Pointage et paie</title>
+<style>
+:root {
+  color-scheme: light;
+  --marine: #142537;
+  --bleu: #1f51ad;
+  --fond: #f3f6fa;
+  --texte: #182535;
+  --secondaire: #4d5e73;
+  --vert: #186f40;
+  --rouge: #ad2931;
+  --ligne: #e0e8f1;
+  --selection: #d6e4f7;
+  font: 14px "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--texte); background: #e5ebf2; }
+.wrapper { width: min(1062px, calc(100% - 32px)); margin: 28px auto; }
+.preview { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: var(--secondaire); }
+.preview p { margin: 0; }
+.preview .modes { display: flex; gap: 6px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #446db8; outline-offset: 2px; }
+.preview button { padding: 7px 12px; background: #f6f8fc; color: var(--marine); border: 1px solid #c7d2e1; border-radius: 4px; }
+.preview button[aria-pressed="true"] { background: var(--marine); border-color: var(--marine); color: white; }
+.window { background: var(--fond); border: 1px solid #9baabc; box-shadow: 0 10px 38px #16283e25; }
+.caption { display: flex; justify-content: space-between; background: #f8f9fb; border-bottom: 1px solid #d5dae0; color: #252c36; padding: 7px 14px; font-size: 12px; }
+.controls { display: flex; gap: 28px; }
+header { min-height: 72px; padding: 12px 18px; display: flex; gap: 19px; align-items: center; background: var(--marine); color: white; }
+header strong { flex: 1; font-size: 25px; letter-spacing: -.35px; }
+.action { min-height: 38px; min-width: 110px; padding: 0 13px; border: 1px solid transparent; background: var(--bleu); color: white; }
+.action:hover { filter: brightness(1.12); }
+.action.navy { background: var(--marine); }
+.action.green { background: var(--vert); }
+.action.red { background: var(--rouge); }
+.action:disabled { opacity: .45; cursor: default; }
+.tabs { display: flex; min-height: 32px; align-items: end; padding: 3px 3px 0; background: #edf1f6; border-bottom: 1px solid #b5c2d2; }
+.tab { min-height: 26px; padding: 4px 12px; color: var(--texte); border: 1px solid #c9d3de; border-bottom: 0; background: #e9edf3; }
+.tab[aria-selected="true"] { background: var(--fond); border-top: 2px solid var(--bleu); }
+.view { padding: 16px 19px 10px; height: 548px; display: flex; flex-direction: column; }
+.view.settings { background: white; padding: 22px 26px; }
+h1, h2 { color: var(--marine); margin: 0 0 12px; }
+h1 { font-size: 29px; line-height: 1.25; letter-spacing: -.45px; }
+h2 { font-size: 19px; margin: 15px 0 7px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.note { margin: 7px 0 8px; color: var(--secondaire); }
+.grid { overflow: auto; background: white; flex: 1; }
+.grid.summary { flex: 0 1 158px; }
+.grid.detail { min-height: 170px; }
+table { border-collapse: collapse; width: 100%; min-width: 595px; text-align: left; white-space: nowrap; }
+th { color: var(--marine); background: #e7edf5; font-weight: 600; height: 37px; position: sticky; top: 0; }
+th, td { padding: 6px 12px; border-bottom: 1px solid var(--ligne); }
+td { height: 40px; font-variant-numeric: tabular-nums; }
+tr:nth-child(even) td { background: #f8fafd; }
+tr[data-id] { cursor: pointer; }
+tr[data-id]:hover td { background: #eaf2fc; }
+tr.selected td, tr.selected:hover td { background: var(--selection); color: var(--marine); }
+footer { min-height: 31px; padding: 7px 14px; color: var(--secondaire); font-size: 13px; }
+.field { display: grid; gap: 6px; margin-bottom: 12px; color: var(--secondaire); max-width: 580px; }
+input { min-height: 27px; padding: 3px 6px; color: var(--texte); background: white; border: 1px solid #8b9aaf; }
+.field input { width: 100%; }
+.field.small { width: 160px; }
+.settings form { margin-bottom: 13px; }
+dialog { width: min(460px, 92vw); padding: 24px; color: var(--texte); border: 1px solid #9baabc; box-shadow: 0 12px 40px #14253755; }
+dialog::backdrop { background: #14253745; }
+@media(max-width: 630px) {
+  .wrapper { width: calc(100% - 16px); margin: 12px auto; }
+  .preview, header { flex-wrap: wrap; }
+  header strong { flex-basis: 100%; font-size: 21px; }
+  .view { padding: 12px; }
+  h1 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="preview">
+    <p><strong>Aperçu sur Mac</strong> · Données fictives</p>
+    <div class="modes" aria-label="Changer de rôle">
+      <button type="button" id="secretaire">Secrétaire</button>
+      <button type="button" id="admin">Administrateur</button>
+    </div>
+  </div>
+  <div class="window">
+    <div class="caption"><span>Atinox · Pointage et paie</span><span class="controls" aria-hidden="true"><span>–</span><span>□</span><span>×</span></span></div>
+    <header><strong>ATINOX&nbsp; / &nbsp;Pointage &amp; paie</strong><span id="role"></span><button class="action" type="button" id="switch">Se déconnecter</button></header>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Écrans Atinox"></nav>
+    <main id="view" class="view"></main>
+    <footer id="status" role="status">Connecté au PC hôte · Actualisé à 15:42:16</footer>
+  </div>
+</div>
+<dialog id="dialog"></dialog>
+<script>
+const params = new URLSearchParams(location.search);
+const screens = {pointage: "Pointage", equipe: "Employés", paie: "Paie mensuelle", pause: "Réglages"};
+let screen = Object.hasOwn(screens, params.get("vue")) ? params.get("vue") : "pointage";
+let admin = screen !== "pointage" || params.get("role") === "admin";
+let picked = 0;
+let pause = {time: "12:00", duration: 60};
+const staff = [
+  {name: "Samira Amrani", role: "Atelier", phone: "06 XX XX XX 01", rate: 32, pin: "", out: "", paid: 0},
+  {name: "Yassine El Idrissi", role: "Montage", phone: "06 XX XX XX 02", rate: 38, pin: "16/12 08:02:00", out: "", paid: 24016},
+  {name: "Nadia Bennis", role: "Finition", phone: "06 XX XX XX 03", rate: 30, pin: "16/12 08:00:00", out: "16/12 14:00:00", paid: 18000},
+  {name: "Hicham Alaoui", role: "Soudure", phone: "06 XX XX XX 04", rate: 42.5, pin: "16/12 08:07:00", out: "", paid: 23716},
+  {name: "Imane Chraïbi", role: "Contrôle qualité", phone: "06 XX XX XX 05", rate: 40, pin: "16/12 08:05:00", out: "", paid: 23836}
+];
+const records = [
+  [{day:"15/12/2026", start:"08:00:00", end:"17:00:00", pause:3600, paid:28800}, {day:"14/12/2026", start:"08:00:00", end:"16:30:00", pause:3600, paid:27000}],
+  [{day:"16/12/2026", start:"08:02:00", end:"", pause:0, paid:0}, {day:"15/12/2026", start:"08:00:00", end:"17:00:00", pause:3600, paid:28800}],
+  [{day:"16/12/2026", start:"08:00:00", end:"14:00:00", pause:3600, paid:18000}],
+  [{day:"16/12/2026", start:"08:07:00", end:"", pause:0, paid:0}, {day:"15/12/2026", start:"08:00:00", end:"17:30:00", pause:3600, paid:30600}],
+  [{day:"16/12/2026", start:"08:05:00", end:"", pause:0, paid:0}, {day:"15/12/2026", start:"08:00:00", end:"16:00:00", pause:3600, paid:25200}]
+];
+const by = id => document.getElementById(id);
+const num = new Intl.NumberFormat("fr-FR", {minimumFractionDigits:2, maximumFractionDigits:2});
+const money = n => num.format(n) + " DH";
+const pad = n => String(n).padStart(2, "0");
+const elapsed = s => `${pad(Math.floor(s/3600))} h ${pad(Math.floor(s/60)%60)} min ${pad(s%60)} s`;
+const actualiser = '<button class="action navy" data-act="refresh">Actualiser</button>';
+const correct = '<button class="action navy" data-act="correct">Voir ou corriger le pointage</button>';
+const safe = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function table(columns, data, extra = "", selectable = true) {
+  return `<div class="grid ${extra}"><table><thead><tr>${columns.map(c=>`<th scope="col">${safe(c)}</th>`).join("")}</tr></thead><tbody>${
+    data.map((row,i)=>`<tr ${selectable ? `data-id="${i}" tabindex="0" class="${i === picked ? "selected" : ""}"` : ""}>${row.map(v=>`<td>${safe(v)}</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div>`;
+}
+function render() {
+  const person = staff[picked];
+  const opened = p => p.pin && !p.out;
+  by("role").textContent = admin ? "Administrateur" : "Secrétaire";
+  by("secretaire").setAttribute("aria-pressed", String(!admin));
+  by("admin").setAttribute("aria-pressed", String(admin));
+  by("tabs").innerHTML = Object.entries(screens).filter(([id]) => admin || id === "pointage")
+    .map(([id,label])=>`<button class="tab" aria-selected="${id === screen}" role="tab" data-screen="${id}">${label}</button>`).join("");
+  const view = by("view");
+  view.className = screen === "pause" ? "view settings" : "view";
+  if (screen === "pointage") {
+    const mark = `<button class="action ${opened(person) ? "red" : "green"}" data-act="mark">${opened(person) ? "Marquer la sortie" : "Marquer l’entrée"}</button>`;
+    view.innerHTML = `<h1>Pointage de l’équipe</h1><div class="actions">${admin ? correct : mark}${actualiser}</div>
+      <p class="note">mercredi 16 décembre 2026 &nbsp; • &nbsp; ${staff.filter(opened).length} pointage(s) ouvert(s)</p>`
+      + table(["Employé", "Rôle", "Entrée", "Sortie", "Temps payé", "État"], staff.map(p => [
+        p.name, p.role, p.pin || "—", p.out || "—", p.pin ? elapsed(p.paid) : "—", p.out ? "Sorti" : p.pin ? "En service" : "En attente"]));
+  }
+  if (screen === "equipe") {
+    view.innerHTML = `<h1>Fiches employés</h1><div class="actions"><button class="action" data-act="add">Ajouter un employé</button>
+      <button class="action navy" data-act="edit">Modifier la fiche</button>${actualiser}</div>`
+      + table(["Nom complet","Rôle","Téléphone","Taux horaire"], staff.map(p=>[p.name,p.role,p.phone,money(p.rate)]));
+  }
+  if (screen === "paie") {
+    view.innerHTML = `<h1>Paie mensuelle</h1><div class="actions"><input value="décembre 2026" aria-label="Mois de paie" style="width:155px" readonly>
+      ${actualiser}${correct}</div>` + table(["Employé","Heures payées","Montant du mois","Pointages ouverts"], staff.map((p,i)=>{
+        const r = records[i] || [];
+        const total = r.reduce((sum,l)=>sum+l.paid,0);
+        return [p.name,elapsed(total),money(total*p.rate/3600),r.filter(l=>!l.end).length];
+      }), "summary")
+      + `<h2>Détail journalier &nbsp;/&nbsp; ${safe(person.name)}</h2>`
+      + table(["Jour","Entrée","Sortie","Pause déduite","Temps payé","Taux / h","État"], (records[picked] || []).map(l=>{
+        const date = l.day.slice(0,5);
+        return [l.day, date+" "+l.start,l.end ? date+" "+l.end : "—",l.end ? elapsed(l.pause) : "—",l.end ? elapsed(l.paid) : "—",money(person.rate),l.end ? "Complet" : "À compléter"];
+      }), "detail", false);
+  }
+  if (screen === "pause") {
+    view.innerHTML = `<h1>Pause quotidienne</h1><form id="pause-form">
+      <label class="field small">Heure de début (HH:mm)<input type="time" value="${pause.time}" name="time" required></label>
+      <label class="field small">Durée en minutes<input type="number" value="${pause.duration}" name="duration" min="1" max="240" required></label>
+      <p class="note">Le nouveau réglage s’applique aux prochaines entrées.</p>
+      <button class="action">Enregistrer la pause</button></form>
+      <label class="field">Adresse du PC hôte sur le Wi-Fi<input value="192.168.1.20:47931" readonly></label>
+      <label class="field">Code de connexion à saisir sur le PC administrateur<input value="Code de connexion fictif" readonly></label>
+      <div><button class="action navy" data-act="refresh">Actualiser les adresses</button></div>`;
+    by("pause-form").onsubmit = e => {
+      e.preventDefault();
+      const d = new FormData(e.target);
+      pause = {time:d.get("time"), duration:Number(d.get("duration"))};
+      by("status").textContent = "Pause enregistrée dans l’aperçu.";
+    };
+  }
+}
+function setRole(next) {
+  admin = next;
+  screen = "pointage";
+  picked = 0;
+  render();
+}
+function editor(edit) {
+  const p = edit ? staff[picked] : {name:"", role:"", phone:"", rate:""};
+  const d = by("dialog");
+  d.innerHTML = `<form><h2>${edit ? "Modifier la fiche employé" : "Ajouter un employé"}</h2>
+    <label class="field">Nom complet<input name="name" value="${safe(p.name)}" required></label>
+    <label class="field">Téléphone<input name="phone" value="${safe(p.phone)}" required></label>
+    <label class="field">Rôle<input name="role" value="${safe(p.role)}" required></label>
+    <label class="field">Taux horaire en DH<input name="rate" type="number" min="0" step="0.01" value="${safe(p.rate)}" required></label>
+    <div class="actions"><button class="action">Enregistrer</button><button type="button" class="action navy" id="cancel">Annuler</button></div></form>`;
+  d.querySelector("form").onsubmit = e=>{
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    Object.assign(p,f,{rate:Number(f.rate)});
+    if (!edit) {
+      staff.push({...p,pin:"",out:"",paid:0});
+      picked = staff.length-1;
+    }
+    d.close();
+    render();
+    by("status").textContent = "Fiche enregistrée dans l’aperçu.";
+  };
+  by("cancel").onclick = ()=>d.close();
+  d.showModal();
+}
+function demoCorrection() {
+  const d = by("dialog");
+  d.innerHTML = `<form method="dialog"><h2>Corriger le pointage</h2>
+    <label class="field">Entrée<input type="datetime-local" value="2026-12-15T08:00"></label>
+    <label class="field">Sortie<input type="datetime-local" value="2026-12-15T17:00"></label>
+    <label class="field">Motif de la correction<input required placeholder="Ex. sortie oubliée"></label>
+    <div class="actions"><button class="action" value="saved">Enregistrer</button><button class="action navy" formnovalidate value="cancel">Annuler</button></div></form>`;
+  d.onclose = () => {
+    if (d.returnValue === "saved") by("status").textContent = "Exemple de correction avec motif.";
+    d.onclose = null;
+  };
+  d.returnValue = "";
+  d.showModal();
+}
+function demoPointage() {
+  const p = staff[picked];
+  const sortie = p.pin && !p.out;
+  const d = by("dialog");
+  d.innerHTML = `<form method="dialog"><h2>Confirmer le pointage</h2>
+    <p>Enregistrer ${sortie ? "la sortie" : "l’entrée"} de ${safe(p.name)} à l’heure du PC hôte&nbsp;?</p>
+    <div class="actions"><button class="action" value="oui">Oui</button><button class="action navy" value="non" autofocus>Non</button></div></form>`;
+  d.onclose = () => {
+    if (d.returnValue === "oui") {
+      const clock = "16/12 15:42:16";
+      if (sortie) p.out = clock;
+      else Object.assign(p, {pin:clock,out:"",paid:0});
+      render();
+      by("status").textContent = "Pointage d’essai enregistré pour " + p.name + ".";
+    }
+    d.onclose = null;
+  };
+  d.returnValue = "";
+  d.showModal();
+}
+by("secretaire").onclick = ()=>setRole(false);
+by("admin").onclick = ()=>setRole(true);
+by("switch").onclick = ()=>setRole(!admin);
+by("tabs").onclick = e => {
+  const tab = e.target.closest("[data-screen]");
+  if (tab) {
+    screen = tab.dataset.screen;
+    render();
+  }
+};
+by("view").onclick = e => {
+  const row = e.target.closest("[data-id]");
+  if (row) {
+    picked = Number(row.dataset.id);
+    render();
+    return;
+  }
+  const action = e.target.closest("[data-act]")?.dataset.act;
+  if (action === "mark") {
+    demoPointage();
+  } else if (action === "refresh") {
+    by("status").textContent = "Aperçu actualisé.";
+  } else if (action === "edit" || action === "add") {
+    editor(action === "edit");
+  } else if (action === "correct") {
+    demoCorrection();
+  }
+};
+by("view").onkeydown = e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[data-id]")) {
+    e.preventDefault();
+    e.target.click();
+    by("view").querySelector("tr.selected")?.focus();
+  }
+};
+render();
+</script>
+</body>
+</html>
